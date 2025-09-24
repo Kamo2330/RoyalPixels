@@ -1,0 +1,7 @@
+/* Minimal, modern base styles */
+* { box-sizing: border-box; }
+img { max-width: 100%; display: block; }
+a { color: #e8e8e8; }
+@media (max-width: 800px) {
+  .nav-links { display: none; }
+}

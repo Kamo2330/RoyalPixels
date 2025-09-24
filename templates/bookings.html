@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="container" style="padding:60px 0;">
+  <h2>Book a Session</h2>
+  <form method="post" style="display:grid; gap:12px; max-width:640px;">
+    {% csrf_token %}
+    <input name="name" placeholder="Your Name" required style="padding:12px; background:#0e0e0e; border:1px solid rgba(255,255,255,0.1); color:#fff;" />
+    <input name="email" type="email" placeholder="Email" required style="padding:12px; background:#0e0e0e; border:1px solid rgba(255,255,255,0.1); color:#fff;" />
+    <input name="date" type="date" placeholder="Preferred date" style="padding:12px; background:#0e0e0e; border:1px solid rgba(255,255,255,0.1); color:#fff;" />
+    <input name="type" placeholder="Type of shoot (wedding, portrait, etc.)" style="padding:12px; background:#0e0e0e; border:1px solid rgba(255,255,255,0.1); color:#fff;" />
+    <input name="location" placeholder="Location" style="padding:12px; background:#0e0e0e; border:1px solid rgba(255,255,255,0.1); color:#fff;" />
+    <textarea name="notes" placeholder="Notes" rows="4" style="padding:12px; background:#0e0e0e; border:1px solid rgba(255,255,255,0.1); color:#fff;"></textarea>
+    <button class="cta" type="submit" style="justify-self:start;">Submit</button>
+  </form>
+</section>
+{% endblock %}

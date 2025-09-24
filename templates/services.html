@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="container" style="padding:60px 0;">
+  <h2>Services & Packages</h2>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:16px; margin-top:20px;">
+    <div style="border:1px solid rgba(255,255,255,0.08); padding:20px; border-radius:10px;">
+      <h3>Wedding Package</h3>
+      <p style="color:#bdbdbd;">Full-day coverage, edited gallery, highlight reel.</p>
+      <a class="cta" href="/bookings/">Request Quote</a>
+    </div>
+    <div style="border:1px solid rgba(255,255,255,0.08); padding:20px; border-radius:10px;">
+      <h3>Studio Portraits</h3>
+      <p style="color:#bdbdbd;">1–2 hour session, retouched selects.</p>
+      <a class="cta" href="/bookings/">Book Now</a>
+    </div>
+    <div style="border:1px solid rgba(255,255,255,0.08); padding:20px; border-radius:10px;">
+      <h3>Event Coverage</h3>
+      <p style="color:#bdbdbd;">Flexible hourly packages for events.</p>
+      <a class="cta" href="/bookings/">Get a Quote</a>
+    </div>
+  </div>
+{% endblock %}

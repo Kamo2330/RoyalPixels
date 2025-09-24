@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="container" style="padding:60px 0;">
+  <h2>Contact</h2>
+  <div style="display:grid; grid-template-columns: 1.2fr 1fr; gap:24px; align-items:start;">
+    <form method="post" style="display:grid; gap:12px;">
+      {% csrf_token %}
+      <input name="name" placeholder="Your Name" required style="padding:12px; background:#0e0e0e; border:1px solid rgba(255,255,255,0.1); color:#fff;" />
+      <input name="email" type="email" placeholder="Email" required style="padding:12px; background:#0e0e0e; border:1px solid rgba(255,255,255,0.1); color:#fff;" />
+      <textarea name="message" placeholder="Message" rows="4" style="padding:12px; background:#0e0e0e; border:1px solid rgba(255,255,255,0.1); color:#fff;"></textarea>
+      <button class="cta" type="submit" style="justify-self:start;">Send</button>
+    </form>
+    <div>
+      <div style="margin-bottom:12px; color:#bdbdbd;">
+        Email: <a href="mailto:hello@royalpixels.com">hello@royalpixels.com</a><br>
+        Phone: <a href="tel:+1234567890">+1 234 567 890</a><br>
+        WhatsApp: <a href="https://wa.me/1234567890" target="_blank" rel="noreferrer">Chat</a>
+      </div>
+      <div style="border:1px solid rgba(255,255,255,0.1); height:280px; background:#0e0e0e; display:grid; place-items:center; color:#777;">
+        Google Maps Placeholder
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
