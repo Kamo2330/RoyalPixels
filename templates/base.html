@@ -13,8 +13,9 @@
         .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
         header { position: sticky; top: 0; backdrop-filter: saturate(180%) blur(8px); background: rgba(10,10,10,0.7); border-bottom: 1px solid rgba(255,255,255,0.06); z-index: 50; }
         nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-        .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:0.5px; }
+        .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color: var(--white); }
         .brand .dot { width:10px; height:10px; border-radius:50%; background: var(--gold); display:inline-block; }
+        /* Logo: put client's PNG in static/images/logos/logo.png — or use logo.svg placeholder */
         .nav-links { display:flex; gap:20px; }
         .nav-links a { color: #e8e8e8; text-decoration:none; padding:8px 10px; border-radius:6px; }
         .nav-links a:hover { background: rgba(255,255,255,0.06); color:#fff; }
@@ -28,7 +29,10 @@
     <header>
         <div class="container">
             <nav>
-                <a href="/" class="brand"><span class="dot"></span> Royal Pixels</a>
+                <a href="/" class="brand">
+                    <img src="{% static 'images/logos/logo.svg' %}" alt="Royal Pixels logo" class="brand-logo" />
+                    <span class="brand-name">Royal Pixels</span>
+                </a>
                 <div class="nav-links">
                     <a href="/portfolio/">Portfolio</a>
                     <a href="/services/">Services</a>

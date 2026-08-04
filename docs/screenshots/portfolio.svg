@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#0A0A0A"/>
+  <text x="48" y="64" fill="#C9A227" font-family="Georgia, serif" font-size="28">Royal Pixels</text>
+  <text x="48" y="140" fill="#f5f5f5" font-family="Georgia, serif" font-size="32">Portfolio</text>
+  <rect x="48" y="180" width="200" height="140" rx="8" fill="#141414" stroke="#C9A227"/>
+  <rect x="268" y="180" width="200" height="140" rx="8" fill="#141414" stroke="#333"/>
+  <rect x="488" y="180" width="200" height="140" rx="8" fill="#141414" stroke="#333"/>
+  <rect x="708" y="180" width="200" height="140" rx="8" fill="#141414" stroke="#333"/>
+  <text x="48" y="360" fill="#bdbdbd" font-family="sans-serif" font-size="16">Weddings · Portraits · Events · Product · Lifestyle</text>
+</svg>
