@@ -22,8 +22,10 @@ Solo-built product UI + Django wiring:
 
 - Multi-page studio experience (home, about, portfolio, services, bookings, testimonials, blog, contact)
 - Black / white / gold brand system with sticky nav and logo support
+- Sample cameraman portfolio with diverse mixed-race imagery (weddings, portraits, events, product, lifestyle)
+- Category filters, lightbox zoom, and home “Featured Work” strip
+- Custom `runserver` that frees port 8000 and opens the browser for this project
 - Booking and contact page templates ready for form wiring
-- Django project that serves pages, static assets, and admin entrypoint
 - Environment-based settings, WhiteNoise-ready static files, Render blueprint
 - Smoke tests for every public route
 
@@ -34,7 +36,7 @@ Solo-built product UI + Django wiring:
 | Layer | Choice |
 |-------|--------|
 | Backend | Python, Django 5 |
-| Frontend | HTML, CSS (templates + static) |
+| Frontend | HTML, CSS, vanilla JavaScript |
 | Database | SQLite (local only; not committed) |
 | Static files | WhiteNoise |
 | Deploy | Render / Railway / any WSGI host (Gunicorn) |
@@ -45,14 +47,12 @@ Solo-built product UI + Django wiring:
 
 ## Features
 
-- Home hero with portfolio / book CTAs
-- About page for studio story
-- Portfolio gallery page (category-ready)
-- Services / packages presentation
-- Bookings page for session requests
-- Testimonials and blog list pages
-- Contact page with social placeholders
+- Home hero with portfolio / book CTAs + featured gallery strip
+- Portfolio gallery with **9 sample photos**, category filters, and lightbox
+- Diverse sample talent so the studio looks ready for any client market
+- About, services / packages, bookings, testimonials, blog, contact
 - Responsive layout shared via `base.html`
+- `python manage.py runserver` frees the port and opens this site in the browser
 
 ---
 
@@ -62,7 +62,7 @@ Solo-built product UI + Django wiring:
 |:---:|:---:|:---:|
 | ![Home](docs/screenshots/home.svg) | ![Portfolio](docs/screenshots/portfolio.svg) | ![Bookings](docs/screenshots/bookings.svg) |
 
-Replace these SVG placeholders with real PNG captures from `http://127.0.0.1:8000/` when you can.
+Replace these SVG placeholders with real PNG captures from `http://127.0.0.1:8000/` when you can. Sample portfolio photos live in `static/images/portfolio/`.
 
 ---
 
@@ -94,10 +94,12 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Open **http://127.0.0.1:8000/**  
-Admin: **http://127.0.0.1:8000/admin/** (after `createsuperuser`)
+The custom runserver command will free port **8000** if another project is using it, start this app, and open **http://127.0.0.1:8000/** in your browser.
 
-> Stop any other project on port 8000 first, or this site will not show.
+- Portfolio: **http://127.0.0.1:8000/portfolio/**
+- Admin: **http://127.0.0.1:8000/admin/** (after `createsuperuser`)
+
+Use `--no-browser` if you do not want the browser to open automatically.
 
 ---
 
@@ -115,6 +117,7 @@ Optional UI tweaks (in code, not env):
 
 - Brand colors: `templates/base.html` / `static/css/styles.css` (`--gold`, `--black`)
 - Logo: `static/images/logos/logo.svg` (or replace with `logo.png`)
+- Portfolio samples: replace files in `static/images/portfolio/` and update `website/views.py` (`PORTFOLIO_ITEMS`)
 - Contact / social links: `templates/base.html`, `templates/contact.html`
 
 ---
@@ -148,11 +151,15 @@ Same build/start commands. Set the same environment variables.
 
 ```
 RoyalPixels/
-├── RoyalPixels/          # Django project (settings, urls, wsgi)
-├── website/              # App (views, urls, tests)
-├── templates/            # HTML pages
-├── static/               # CSS, images, logos
-├── docs/screenshots/     # README screenshot placeholders
+├── RoyalPixels/                 # Django project (settings, urls, wsgi)
+├── website/                     # App (views, urls, tests, custom runserver)
+├── templates/                   # HTML pages
+├── static/
+│   ├── css/styles.css
+│   └── images/
+│       ├── logos/
+│       └── portfolio/           # Sample cameraman portfolio photos
+├── docs/screenshots/            # README screenshot placeholders
 ├── .env.example
 ├── requirements.txt
 ├── render.yaml

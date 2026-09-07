@@ -26,8 +26,9 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
-    'django.contrib.staticfiles',
+    # Before staticfiles so our custom runserver (browser + free port) wins
     'website',
+    'django.contrib.staticfiles',
 ]
 
 MIDDLEWARE = [

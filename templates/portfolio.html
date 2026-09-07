@@ -1,13 +1,82 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block content %}
-<section class="container" style="padding:60px 0;">
+<section class="container portfolio-page">
   <h2>Portfolio</h2>
-  <p style="color:#bdbdbd;">Categories: Weddings, Portraits, Events, Product, Lifestyle</p>
-  <div id="gallery" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap:12px; margin-top:20px;">
-    <!-- Placeholder tiles -->
-    {% for i in "123456789" %}
-    <div style="background:#111; padding-top:70%; border:1px solid rgba(255,255,255,0.06);"></div>
+  <p class="portfolio-lead">Sample work across weddings, portraits, events, product, and lifestyle.</p>
+
+  <div class="portfolio-filters" role="tablist" aria-label="Portfolio categories">
+    <button type="button" class="filter-btn active" data-filter="all">All</button>
+    <button type="button" class="filter-btn" data-filter="weddings">Weddings</button>
+    <button type="button" class="filter-btn" data-filter="portraits">Portraits</button>
+    <button type="button" class="filter-btn" data-filter="events">Events</button>
+    <button type="button" class="filter-btn" data-filter="product">Product</button>
+    <button type="button" class="filter-btn" data-filter="lifestyle">Lifestyle</button>
+  </div>
+
+  <div id="gallery" class="portfolio-grid">
+    {% for item in items %}
+    <figure class="portfolio-item" data-category="{{ item.category }}">
+      <button type="button" class="portfolio-thumb" data-full="{% static item.src %}" data-title="{{ item.title }}" aria-label="Open {{ item.title }}">
+        <img src="{% static item.src %}" alt="{{ item.alt }}" loading="lazy">
+      </button>
+      <figcaption>
+        <span class="portfolio-title">{{ item.title }}</span>
+        <span class="portfolio-cat">{{ item.category|title }}</span>
+      </figcaption>
+    </figure>
     {% endfor %}
   </div>
 </section>
+
+<div id="lightbox" class="lightbox" hidden>
+  <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+  <img id="lightbox-img" src="" alt="">
+  <p id="lightbox-caption"></p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  var filters = document.querySelectorAll('.filter-btn');
+  var items = document.querySelectorAll('.portfolio-item');
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      filters.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var filter = btn.getAttribute('data-filter');
+      items.forEach(function (item) {
+        var show = filter === 'all' || item.getAttribute('data-category') === filter;
+        item.hidden = !show;
+      });
+    });
+  });
+
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightbox-img');
+  var lightboxCaption = document.getElementById('lightbox-caption');
+  document.querySelectorAll('.portfolio-thumb').forEach(function (thumb) {
+    thumb.addEventListener('click', function () {
+      lightboxImg.src = thumb.getAttribute('data-full');
+      lightboxImg.alt = thumb.getAttribute('aria-label') || '';
+      lightboxCaption.textContent = thumb.getAttribute('data-title') || '';
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeLightbox() {
+    lightbox.hidden = true;
+    lightboxImg.src = '';
+    document.body.style.overflow = '';
+  }
+  document.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function (e) {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+  });
+})();
+</script>
 {% endblock %}
