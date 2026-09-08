@@ -24,7 +24,7 @@ Solo-built product UI + Django wiring:
 - Black / white / gold brand system with sticky nav and logo support
 - Sample cameraman portfolio with diverse mixed-race imagery (weddings, portraits, events, product, lifestyle)
 - Category filters, lightbox zoom, and home “Featured Work” strip
-- Custom `runserver` that frees port 8000 and opens the browser for this project
+- Custom `runserver` that picks a free port if Windows has reserved 8000, then opens the browser
 - Booking and contact page templates ready for form wiring
 - Environment-based settings, WhiteNoise-ready static files, Render blueprint
 - Smoke tests for every public route
@@ -52,7 +52,7 @@ Solo-built product UI + Django wiring:
 - Diverse sample talent so the studio looks ready for any client market
 - About, services / packages, bookings, testimonials, blog, contact
 - Responsive layout shared via `base.html`
-- `python manage.py runserver` frees the port and opens this site in the browser
+- `python manage.py runserver` picks a free port and opens this site in the browser
 
 ---
 
@@ -94,7 +94,9 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-The custom runserver command will free port **8000** if another project is using it, start this app, and open **http://127.0.0.1:8000/** in your browser.
+The custom runserver command picks a port Windows will allow (8000 if free, otherwise 9000/7000/5000/4000), starts this app, and opens that URL in your browser.
+
+No Docker is required. The site uses SQLite locally.
 
 - Portfolio: **http://127.0.0.1:8000/portfolio/**
 - Admin: **http://127.0.0.1:8000/admin/** (after `createsuperuser`)
